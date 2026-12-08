@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Workspace for preparing the weekly Pharmaceutical Care Huddle"><title>Pharmaceutical Care Huddle</title><link rel="stylesheet" href="style.css"><script defer src="app-en.js"></script><script defer src="transcribe.js"></script></head>
+<body>
+<div class="layout">
+<aside class="sidebar">
+  <div class="brand"><span class="logo"><svg viewBox="0 0 24 24"><path d="M12 3v6m0 6v6M3 12h6m6 0h6M9 9h6v6H9z"/></svg></span><div><strong dir="ltr">PHARMACEUTICAL CARE</strong><small>Pharmaceutical Care Huddle</small></div></div>
+  <div class="nav-label">Workspace</div>
+  <nav id="nav" aria-label="Navigation"></nav>
+  <label class="language">Language / اللغة <select id="language" aria-label="Language / اللغة"><option value="ar">العربية</option><option value="en">English</option></select></label><div class="sidebar-foot"><b>Monday Huddle</b><small>2:00 PM · Riyadh time</small><small>Shared team register</small></div>
+</aside>
+<main>
+  <header class="top"><div><span>Workspace</span> <span class="slash">/</span> <b id="breadcrumb"></b></div><div class="toolbar"><button id="refresh" class="button">Refresh register</button><button id="print" class="button"><span data-icon="print"></span> Print</button><button id="export" class="button"><span data-icon="download"></span> Export CSV</button></div></header>
+  <div class="content">
+    <section class="hero"><div><div class="eyebrow"><span data-icon="calendar"></span> <span id="meeting"></span></div><h1 id="heading"></h1><p id="subtitle"></p></div><div class="toolbar"><button class="button" id="import"><span data-icon="upload"></span> Import CSV</button><button class="button primary" id="add"><span data-icon="plus"></span> Add item</button></div></section>
+    <div class="notice sync" id="syncState" role="status"></div><label class="sync" style="max-width:24rem">Your name in the update history<input id="authorName" autocomplete="name" maxlength="100"></label>
+    <section id="filters" class="panel filters" aria-label="Filters">
+      <label>Area<select id="areaFilter"></select></label><label>Status<select id="statusFilter"></select></label><label>Owner<select id="ownerFilter"></select></label><label>Source date from<input id="from" type="date"></label><label>To<input id="to" type="date"></label><button id="clear" class="button">Clear filters</button>
+    </section>
+    <div id="view"></div>
+    <p id="message" role="status" aria-live="polite"></p>
+  </div>
+</main>
+</div>
+<dialog id="editor"><form id="itemForm"><div class="dialog-top"><h2 id="formTitle"></h2><button aria-label="Close" type="button" data-close>×</button></div>
+<div class="form-grid">
+<label class="wide">Item title <input name="title" required maxlength="180"></label>
+<label>Item type<select name="kind"></select></label><label>Area<select name="area"></select></label>
+<label>Status<select name="status"></select></label><label>Owner<input name="owner" maxlength="100"></label>
+<label>Due date<input type="date" name="due"></label><label>Source type<select name="sourceType"></select></label>
+<label>Source name or reference<input name="source" maxlength="300" placeholder="Example: Evening shift report"></label><label>Source date<input type="date" name="sourceDate"></label>
+<label class="wide">Details or decision needed<textarea name="details" rows="3" maxlength="6000"></textarea></label>
+<label class="wide">Update type<select name="updateType"><option value="personal">In-charge update</option><option value="huddle">Huddle Update</option></select></label>
+<label class="wide">Note for this update<textarea name="note" rows="2" maxlength="3000"></textarea></label>
+<div class="wide form-history" id="editorHistory"></div><p class="wide" id="editorError" role="alert"></p>
+</div><div class="dialog-actions"><button type="button" class="button" data-close>Cancel</button><button class="button primary">Save item</button></div></form></dialog>
+<dialog id="importer"><form id="importForm"><div class="dialog-top"><h2>Import items from CSV</h2><button type="button" aria-label="Close" data-close>×</button></div>
+<p>Copy items from shift reports, minutes, or action lists into the template, then upload the file or paste its contents here. Use one row per item.</p><p>Item type: <b dir="ltr">issue / action / decision</b>. Source type: <b dir="ltr">shift / minutes / actions / manual</b>. Use <b dir="ltr">YYYY-MM-DD</b> for dates. You can also use the labels shown in the Add Item form.</p>
+<button id="template" type="button" class="button">Download CSV template</button>
+<label>UTF-8 CSV file<input type="file" id="csvFile" accept=".csv,text/csv"></label>
+<label>Or paste CSV content<textarea id="csvText" rows="5" dir="auto"></textarea></label>
+<p id="importError" role="alert"></p><div class="dialog-actions"><button type="button" class="button" data-close>Cancel</button><button class="button primary">Import items</button></div></form></dialog>
+</body></html>

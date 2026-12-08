@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="مساحة عمل لمراجعة وتجهيز هَدْل الرعاية الصيدلية الأسبوعي"><title>Pharmaceutical Care Huddle</title><link rel="stylesheet" href="style.css"><script defer src="app.js"></script><script defer src="transcribe.js"></script></head>
+<body>
+<div class="layout">
+<aside class="sidebar">
+  <div class="brand"><span class="logo"><svg viewBox="0 0 24 24"><path d="M12 3v6m0 6v6M3 12h6m6 0h6M9 9h6v6H9z"/></svg></span><div><strong dir="ltr">PHARMACEUTICAL CARE</strong><small>هَدْل الرعاية الصيدلية</small></div></div>
+  <div class="nav-label">مساحة العمل</div>
+  <nav id="nav" aria-label="التنقل"></nav>
+  <label class="language">اللغة / Language <select id="language" aria-label="Language / اللغة"><option value="ar">العربية</option><option value="en">English</option></select></label><div class="sidebar-foot"><b>هَدْل الاثنين</b><small>٢:٠٠ م · توقيت الرياض</small><small>سجل مشترك للفريق</small></div>
+</aside>
+<main>
+  <header class="top"><div><span>مساحة العمل</span> <span class="slash">/</span> <b id="breadcrumb"></b></div><div class="toolbar"><button id="refresh" class="button">تحديث السجل</button><button id="print" class="button"><span data-icon="print"></span> طباعة</button><button id="export" class="button"><span data-icon="download"></span> تصدير CSV</button></div></header>
+  <div class="content">
+    <section class="hero"><div><div class="eyebrow"><span data-icon="calendar"></span> <span id="meeting"></span></div><h1 id="heading"></h1><p id="subtitle"></p></div><div class="toolbar"><button class="button" id="import"><span data-icon="upload"></span> استيراد CSV</button><button class="button primary" id="add"><span data-icon="plus"></span> إضافة بند</button></div></section>
+    <div class="notice sync" id="syncState" role="status"></div><label class="sync" style="max-width:24rem">اسمك في سجل التحديثات<input id="authorName" autocomplete="name" maxlength="100"></label>
+    <section id="filters" class="panel filters" aria-label="الفلاتر">
+      <label>المنطقة<select id="areaFilter"></select></label><label>الحالة<select id="statusFilter"></select></label><label>المسؤول<select id="ownerFilter"></select></label><label>تاريخ المصدر من<input id="from" type="date"></label><label>إلى<input id="to" type="date"></label><button id="clear" class="button">مسح الفلاتر</button>
+    </section>
+    <div id="view"></div>
+    <p id="message" role="status" aria-live="polite"></p>
+  </div>
+</main>
+</div>
+<dialog id="editor"><form id="itemForm"><div class="dialog-top"><h2 id="formTitle"></h2><button aria-label="إغلاق" type="button" data-close>×</button></div>
+<div class="form-grid">
+<label class="wide">عنوان البند <input name="title" required maxlength="180"></label>
+<label>نوع البند<select name="kind"></select></label><label>المنطقة<select name="area"></select></label>
+<label>الحالة<select name="status"></select></label><label>المسؤول<input name="owner" maxlength="100"></label>
+<label>الموعد النهائي<input type="date" name="due"></label><label>نوع المصدر<select name="sourceType"></select></label>
+<label>اسم المصدر أو مرجعه<input name="source" maxlength="300" placeholder="مثال: تقرير شفت المساء"></label><label>تاريخ المصدر<input type="date" name="sourceDate"></label>
+<label class="wide">التفاصيل أو القرار المطلوب<textarea name="details" rows="3" maxlength="6000"></textarea></label>
+<label class="wide">نوع التحديث<select name="updateType"><option value="personal">تحديث الانتشارج</option><option value="huddle">Huddle Update</option></select></label>
+<label class="wide">ملاحظة لهذا التحديث<textarea name="note" rows="2" maxlength="3000"></textarea></label>
+<div class="wide form-history" id="editorHistory"></div><p class="wide" id="editorError" role="alert"></p>
+</div><div class="dialog-actions"><button type="button" class="button" data-close>إلغاء</button><button class="button primary">حفظ البند</button></div></form></dialog>
+<dialog id="importer"><form id="importForm"><div class="dialog-top"><h2>استيراد بنود من CSV</h2><button type="button" aria-label="إغلاق" data-close>×</button></div>
+<p>انقلي البنود المستخرجة من تقارير الشفت أو المحاضر أو قوائم الإجراءات إلى النموذج، ثم ارفعي الملف أو الصقي محتواه هنا. كل صف يمثل بندًا.</p><p>نوع البند: <b dir="ltr">issue / action / decision</b>. نوع المصدر: <b dir="ltr">shift / minutes / actions / manual</b>. استخدمي <b dir="ltr">YYYY-MM-DD</b> للتواريخ. يمكن إدخال المسميات الظاهرة في نموذج إضافة بند أيضًا.</p>
+<button id="template" type="button" class="button">تنزيل نموذج CSV</button>
+<label>ملف CSV بترميز UTF-8<input type="file" id="csvFile" accept=".csv,text/csv"></label>
+<label>أو الصقي محتوى CSV<textarea id="csvText" rows="5" dir="auto"></textarea></label>
+<p id="importError" role="alert"></p><div class="dialog-actions"><button type="button" class="button" data-close>إلغاء</button><button class="button primary">استيراد البنود</button></div></form></dialog>
+</body></html>
